@@ -1,7 +1,7 @@
 import type { APIContext } from "astro";
 import { describe, expect, test, vi } from "vitest";
 
-vi.mock("../lib/api", () => ({
+vi.mock("./api", () => ({
   fetchGraphQL: vi.fn().mockResolvedValue({
     posts: {
       nodes: [
@@ -16,7 +16,7 @@ vi.mock("../lib/api", () => ({
   }),
 }));
 
-import { GET } from "./rss.xml";
+import { GET } from "../pages/rss.xml";
 
 const context = {
   site: new URL("https://www.roastdinnersaroundtheworld.com"),
