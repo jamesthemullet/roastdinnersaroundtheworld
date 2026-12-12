@@ -1,0 +1,25 @@
+---
+import "./relatedRoasts.css";
+import type { RoastPost } from "../../lib/relatedRoasts";
+
+interface Props {
+  relatedRoasts: RoastPost[];
+}
+
+const { relatedRoasts } = Astro.props;
+---
+
+{
+  relatedRoasts.length > 0 && (
+    <section class="related-roasts" aria-label="Related roasts">
+      <h3>More roasts in {relatedRoasts[0].customfields.country}</h3>
+      <ul>
+        {relatedRoasts.map((post) => (
+          <li>
+            <a href={`/${post.slug}`}>{post.title}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
