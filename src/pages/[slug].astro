@@ -1,9 +1,12 @@
 ---
+import RelatedRoasts from "../components/relatedRoasts/relatedRoasts.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import "./post.css";
 import { fetchGraphQL } from "../lib/api";
+import ALL_POSTS_QUERY from "../lib/graphql/queries/allPosts";
 import ALL_SLUGS_QUERY from "../lib/graphql/queries/allSlugs";
 import POST_BY_SLUG_QUERY from "../lib/graphql/queries/postBySlug";
+import { findRelatedRoasts } from "../lib/relatedRoasts";
 import { WP_HOST } from "../lib/wpHost";
 
 export async function getStaticPaths() {
@@ -13,6 +16,12 @@ export async function getStaticPaths() {
 
 const { slug } = Astro.params;
 const { post: singlePost } = await fetchGraphQL(POST_BY_SLUG_QUERY, { id: slug });
+const { posts: allPosts } = await fetchGraphQL(ALL_POSTS_QUERY);
+
+const relatedRoasts = findRelatedRoasts(
+  { slug, title: singlePost.title, customfields: { country: singlePost.customfields.country } },
+  allPosts.nodes
+);
 
 const toProxiedUrl = (url: string | undefined) =>
   url?.replace(
@@ -62,4 +71,5 @@ const heroSrcset = heroSizes
       {new Date(singlePost.date).getFullYear()}
     </p>
   </div>
+  <RelatedRoasts relatedRoasts={relatedRoasts} />
 </BaseLayout>
