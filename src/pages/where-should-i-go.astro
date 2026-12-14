@@ -1,10 +1,15 @@
 ---
+import RoastSuggestion from "../components/roastSuggestion/roastSuggestion";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { fetchSinglePost } from "../lib/api";
+import { fetchGraphQL, fetchSinglePost } from "../lib/api";
+import ALL_POSTS_QUERY from "../lib/graphql/queries/allPosts";
 import "./pages.css";
 import { PAGE_IDS } from "../lib/pageIds";
 
-const singlePost = await fetchSinglePost(PAGE_IDS.WHERE_SHOULD_I_GO);
+const [singlePost, { posts }] = await Promise.all([
+  fetchSinglePost(PAGE_IDS.WHERE_SHOULD_I_GO),
+  fetchGraphQL(ALL_POSTS_QUERY),
+]);
 ---
 
 <BaseLayout
@@ -15,5 +20,6 @@ const singlePost = await fetchSinglePost(PAGE_IDS.WHERE_SHOULD_I_GO);
   <div class="container">
     <h2>{singlePost.title}</h2>
     <div set:html={singlePost.content} />
+    <RoastSuggestion posts={posts.nodes} client:only="react" />
   </div>
 </BaseLayout>
