@@ -47,7 +47,7 @@ audit adds new findings to the bottom of each section and leaves checked items a
 
 ## 6. Security
 
-- [x] `vercel.json:66` — CSP `script-src` includes `'unsafe-inline'`. Worth auditing whether any remaining inline `<script>` blocks (outside GTM) could move to external files/nonces to drop this. Low urgency hardening opportunity, not a live hole — no client secrets or injection vectors found (`dangerouslySetInnerHTML`/raw `innerHTML` absent from `src/`, GraphQL queries use variables not string interpolation, `connect-src`/`script-src` allowlist matches actual usage). (found: 2026-09-02) (fixed: 2026-11-06)
+- [ ] `vercel.json:66` — CSP `script-src` includes `'unsafe-inline'`. Worth auditing whether any remaining inline `<script>` blocks (outside GTM) could move to external files/nonces to drop this. Low urgency hardening opportunity, not a live hole — no client secrets or injection vectors found (`dangerouslySetInnerHTML`/raw `innerHTML` absent from `src/`, GraphQL queries use variables not string interpolation, `connect-src`/`script-src` allowlist matches actual usage). (found: 2026-09-02) (reverted: 2026-12-15 — dropping it broke every React island, e.g. the League of Roasts table, because Astro inlines its island-hydration and Partytown bootstrap scripts. Re-attempt only with Astro's CSP hashing or per-build hashes, not by simply removing the keyword.)
 
 ## 7. Feature alignment vs README
 
