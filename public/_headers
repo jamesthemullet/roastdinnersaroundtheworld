@@ -1,4 +1,4 @@
-# Cloudflare static-asset headers (replaces the "headers" block in vercel.json).
+# Cloudflare static-asset headers (security headers and cache rules for every response).
 # HTML gets Cloudflare's default Cache-Control (public, max-age=0, must-revalidate).
 /*
   X-Content-Type-Options: nosniff

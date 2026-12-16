@@ -56,7 +56,6 @@ wp-config.php
 /blob-report/
 /playwright/.cache/
 
-.vercel
 
 # Ignore build output
 dist/
