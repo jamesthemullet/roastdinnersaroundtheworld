@@ -1,6 +1,6 @@
 ---
 name: full-audit
-description: Run a full audit of the Roast Dinners Around The World site (Astro 6 + React 19 islands, WordPress GraphQL backend, deployed on Vercel) covering test coverage (unit + e2e gaps), accessibility, performance, SEO, responsive/UX, security, feature alignment against the README, and code quality (typing, duplication, bad patterns, dead code). Appends new findings to a persistent AUDIT.md checklist in the repo (existing checked-off items are preserved). Use when the user asks to audit, review the health of, or find improvements for the whole site — not for reviewing a single PR/diff (use /code-review for that).
+description: Run a full audit of the Roast Dinners Around The World site (Astro 6 + React 19 islands, WordPress GraphQL backend, deployed on Cloudflare Workers as a static site) covering test coverage (unit + e2e gaps), accessibility, performance, SEO, responsive/UX, security, feature alignment against the README, and code quality (typing, duplication, bad patterns, dead code). Appends new findings to a persistent AUDIT.md checklist in the repo (existing checked-off items are preserved). Use when the user asks to audit, review the health of, or find improvements for the whole site — not for reviewing a single PR/diff (use /code-review for that).
 ---
 
 # Full site audit
@@ -8,7 +8,7 @@ description: Run a full audit of the Roast Dinners Around The World site (Astro 
 Produces a holistic health report for the Roast Dinners Around The World site: an **Astro 6**
 static/SSR site with **React 19** islands (`client:only="react"`), styled with plain per-page
 `.css` files (no Tailwind/CSS-in-JS), pulling content from a WordPress GraphQL API via
-`fetchGraphQL` in `src/lib/api.ts`, and deployed to Vercel (see `vercel.json`, which already sets
+`fetchGraphQL` in `src/lib/api.ts`, and deployed to Cloudflare Workers (see `wrangler.jsonc`, `cloudflare/worker.js` and `public/_headers`, which already sets
 a CSP and other security headers). There is no application backend of its own — no server,
 sessions, auth, or database — the only "backend" is the external WordPress GraphQL API and the
 exchangerate-api.com currency lookup.
@@ -100,7 +100,7 @@ should run together in one browser-driving pass since they all need the app runn
 Before starting, check whether a dev server is already running; if not, start it yourself with
 `yarn dev` (Astro dev server, `http://localhost:4321`) for the duration of the audit, and stop it
 when done unless the user is already running it. Note: `yarn build` is also worth running once up
-front — the Vercel build output reveals bundle sizes and any pages that fail to prerender.
+front — the Astro build output reveals bundle sizes and any pages that fail to prerender.
 
 ### 1. Test coverage — unit gaps and e2e
 
@@ -150,7 +150,7 @@ front — the Vercel build output reveals bundle sizes and any pages that fail t
   (`Promise.all`), and whether the exchangerate-api.com currency lookup in
   `league-of-roasts.astro` happens at build/request time (intentional) rather than regressing to
   a client-side fetch.
-- Image weight: unoptimised images in `src/images/` or served via the `/wp-images/*` Vercel
+- Image weight: unoptimised images in `src/images/` or served via the `/wp-images/*` Worker
   rewrite, missing `width`/`height` causing layout shift.
 
 ### 4. SEO / metadata
@@ -178,7 +178,7 @@ front — the Vercel build output reveals bundle sizes and any pages that fail t
   queries in `src/lib/graphql/queries/` use variables, not string-interpolated user input.
 - Dependency vulnerabilities: `yarn audit` (or check Renovate's open PR backlog per
   `renovate.json`).
-- HTTP security headers: `vercel.json` already sets CSP, HSTS, X-Frame-Options,
+- HTTP security headers: `public/_headers` already sets CSP, HSTS, X-Frame-Options,
   X-Content-Type-Options, Referrer-Policy, Permissions-Policy — verify they still match what the
   app actually loads (e.g. the CSP's `connect-src`/`script-src` allowlist covers exactly the
   domains used: Google Tag Manager/Analytics, exchangerate-api.com, the WordPress blog host —
