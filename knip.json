@@ -5,7 +5,7 @@
     "type": true
   },
   "ignoreBinaries": ["wait-on", "axe"],
-  "ignore": [".astro/**", ".github/lighthouse/lighthouse.config.js"],
+  "ignore": [".astro/**", ".github/lighthouse/lighthouse.config.js", "cloudflare/worker.js"],
   "tags": ["-lintignore"],
   "prettier": {
     "config": [".prettier.config.mjs"]

@@ -1,0 +1,12 @@
+{
+  "name": "roastdinnersaroundtheworld",
+  "compatibility_date": "2026-12-16",
+  // Astro builds a static site to dist/. The Worker only handles /wp-images/*, which proxies
+  // WordPress uploads (used for OG images); every other request is a plain static file.
+  "main": "./cloudflare/worker.js",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/wp-images/*"]
+  }
+}
