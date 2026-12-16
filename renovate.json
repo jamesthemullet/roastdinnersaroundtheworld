@@ -3,7 +3,7 @@
   "prConcurrentLimit": 2,
   "prHourlyLimit": 10,
   "timezone": "Europe/London",
-  "schedule": ["* 2-5 * * *"],
+  "schedule": ["* 2-5 * * 1"],
   "packageRules": [
     {
       "matchUpdateTypes": ["minor", "patch"],
