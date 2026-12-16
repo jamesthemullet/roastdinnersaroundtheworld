@@ -7,6 +7,7 @@ import ALL_POSTS_QUERY from "../lib/graphql/queries/allPosts";
 import ALL_SLUGS_QUERY from "../lib/graphql/queries/allSlugs";
 import POST_BY_SLUG_QUERY from "../lib/graphql/queries/postBySlug";
 import { findRelatedRoasts } from "../lib/relatedRoasts";
+import { buildReviewJsonLd } from "../lib/reviewJsonLd";
 import { WP_HOST } from "../lib/wpHost";
 
 export async function getStaticPaths() {
@@ -38,6 +39,13 @@ const heroSrcset = heroSizes
   .filter((size) => size.sourceUrl && size.width)
   .map((size) => `${size.sourceUrl} ${size.width}w`)
   .join(", ");
+
+const reviewJsonLd = buildReviewJsonLd({
+  title: singlePost.title,
+  date: singlePost.date,
+  customfields: singlePost.customfields,
+  image: ogImage,
+});
 ---
 
 <BaseLayout
@@ -45,6 +53,7 @@ const heroSrcset = heroSizes
   description={singlePost.seo.opengraphDescription}
   opengraphImage={ogImage}
 >
+  <script type="application/ld+json" set:html={JSON.stringify(reviewJsonLd)} />
   <img
     src={singlePost.featuredImage.node.sourceUrl}
     srcset={heroSrcset || undefined}
