@@ -23,20 +23,12 @@ dead-end after one review.
   reusing data already fetched for `countries.astro`.
 - [ ] Component rendering the related-roasts list on `[slug].astro`.
 
-### 2. "Where should I go?" history — *Retention, Fun*
-`where-should-i-go.astro` currently gives a one-off suggestion with no memory — exclude
-previously-suggested roasts so re-rolling feels like discovery.
-
-- [ ] Track recently-suggested roast IDs client-side (session state) — pure function + tests
-  extending the existing suggestion logic to accept an exclusion list.
-- [ ] Wire the exclusion list into the re-roll action.
-
-### 3. Roast structured data — *Acquisition, SEO*
+### 2. Roast structured data — *Acquisition, SEO*
 Review/LocalBusiness structured data on every roast post so search engines show ratings directly.
 
 - [ ] **One PR.** A single JSON-LD block added to the post template from fields that already exist.
 
-### 4. Country guide pages — *Acquisition, SEO*
+### 3. Country guide pages — *Acquisition, SEO*
 Static "Best Roast Dinners in [Country]" pages generated from League of Roasts data, targeting
 search terms the site can already answer.
 
@@ -47,7 +39,7 @@ search terms the site can already answer.
 
 ## Next (this quarter — moderate new build)
 
-### 5. To-do list reminders — *Retention*
+### 4. To-do list reminders — *Retention*
 A nudge when a to-do-list item has sat unvisited for a while, or when a new roast is added in a
 country already on the list.
 
