@@ -2,7 +2,7 @@ export interface SuggestablePost {
   slug: string;
 }
 
-export const MAX_SUGGESTION_HISTORY = 5;
+const MAX_SUGGESTION_HISTORY = 5;
 
 export function suggestRoast<T extends SuggestablePost>(
   posts: T[],
