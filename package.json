@@ -11,7 +11,7 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "accented": "^1.2.0",
-    "astro": "7.5.0",
+    "astro": "7.5.2",
     "astro-seo": "^1.0.0",
     "entities": "9.0.0",
     "react": "19",
@@ -31,7 +31,7 @@
     "knip": "knip"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.10",
+    "@biomejs/biome": "2.6.11",
     "@playwright/test": "^1.61.1",
     "@testing-library/dom": "^10.4.1",
     "@testing-library/jest-dom": "^8.0.0",
