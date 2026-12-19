@@ -19,14 +19,14 @@ about 15 minutes. Genuinely atomic changes are left as one PR. Tick a step off o
 "More roasts in this country" links at the bottom of every roast post, so a single visit doesn't
 dead-end after one review.
 
-- [ ] Query: given a roast post, find related posts by shared country — pure function + tests,
+- [x] Query: given a roast post, find related posts by shared country — pure function + tests,
   reusing data already fetched for `countries.astro`.
-- [ ] Component rendering the related-roasts list on `[slug].astro`.
+- [x] Component rendering the related-roasts list on `[slug].astro`.
 
 ### 2. Roast structured data — *Acquisition, SEO*
 Review/LocalBusiness structured data on every roast post so search engines show ratings directly.
 
-- [ ] **One PR.** A single JSON-LD block added to the post template from fields that already exist.
+- [x] **One PR.** A single JSON-LD block added to the post template from fields that already exist.
 
 ### 3. Country guide pages — *Acquisition, SEO*
 Static "Best Roast Dinners in [Country]" pages generated from League of Roasts data, targeting
