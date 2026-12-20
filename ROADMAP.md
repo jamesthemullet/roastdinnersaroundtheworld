@@ -43,7 +43,7 @@ search terms the site can already answer.
 A nudge when a to-do-list item has sat unvisited for a while, or when a new roast is added in a
 country already on the list.
 
-- [ ] **Infra (Mise en Place):** pick and wire an email or web push provider — no such package
+- [x] **Infra (Mise en Place):** pick and wire an email or web push provider — no such package
   currently in `package.json`.
 - [ ] Query: to-do list items matching newly-added roasts — pure function + tests.
 - [ ] Notification send + a small preference toggle.

@@ -15,7 +15,8 @@
     "astro-seo": "^1.0.0",
     "entities": "9.0.0",
     "react": "19",
-    "react-dom": "19"
+    "react-dom": "19",
+    "web-push": "^4.0.0"
   },
   "scripts": {
     "dev": "astro dev",
@@ -38,6 +39,7 @@
     "@testing-library/react": "^16.3.2",
     "@testing-library/user-event": "^14.6.1",
     "@types/node": "^24.10.0",
+    "@types/web-push": "^3.6.4",
     "@vitejs/plugin-react": "^6.0.1",
     "@vitest/coverage-v8": "^5.0.0",
     "jsdom": "^31.0.0",
