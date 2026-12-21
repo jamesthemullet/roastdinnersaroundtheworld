@@ -1,14 +1,19 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { fetchGraphQL } from "./api";
 
-const mockFetch = (ok: boolean, body: unknown) => {
-  const spy = vi.fn().mockResolvedValue({
-    ok,
-    json: () => Promise.resolve(body),
-  });
+const response = (ok: boolean, body: unknown, status = ok ? 200 : 400) => ({
+  ok,
+  status,
+  text: () => Promise.resolve(typeof body === "string" ? body : JSON.stringify(body)),
+});
+
+const mockFetch = (ok: boolean, body: unknown, status?: number) => {
+  const spy = vi.fn().mockResolvedValue(response(ok, body, status));
   vi.stubGlobal("fetch", spy);
   return spy;
 };
+
+const html = "<!DOCTYPE html><html><body>Just a moment...</body></html>";
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -36,12 +41,43 @@ describe("fetchGraphQL", () => {
   });
 
   it("throws when response.ok is false", async () => {
-    mockFetch(false, { errors: [{ message: "Not found" }] });
+    const fetchSpy = mockFetch(false, { errors: [{ message: "Not found" }] });
     await expect(fetchGraphQL("query { foo }")).rejects.toThrow("GraphQL Error");
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
   });
 
   it("throws when response.ok is true but json.errors is present", async () => {
-    mockFetch(true, { errors: [{ message: "Field does not exist" }] });
+    const fetchSpy = mockFetch(true, { errors: [{ message: "Field does not exist" }] });
     await expect(fetchGraphQL("query { foo }")).rejects.toThrow("GraphQL Error");
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+  });
+
+  it("retries when the body is HTML, then returns data once JSON arrives", async () => {
+    const fetchSpy = vi
+      .fn()
+      .mockResolvedValueOnce(response(true, html))
+      .mockResolvedValueOnce(response(true, { data: { ok: 1 } }));
+    vi.stubGlobal("fetch", fetchSpy);
+    const result = await fetchGraphQL("query { ok }", {}, { retryDelayMs: 0 });
+    expect(result).toEqual({ ok: 1 });
+    expect(fetchSpy).toHaveBeenCalledTimes(2);
+  });
+
+  it("retries on a 503 with a JSON body", async () => {
+    const fetchSpy = vi
+      .fn()
+      .mockResolvedValueOnce(response(false, { errors: ["busy"] }, 503))
+      .mockResolvedValueOnce(response(true, { data: { ok: 1 } }));
+    vi.stubGlobal("fetch", fetchSpy);
+    await expect(fetchGraphQL("query { ok }", {}, { retryDelayMs: 0 })).resolves.toEqual({ ok: 1 });
+    expect(fetchSpy).toHaveBeenCalledTimes(2);
+  });
+
+  it("gives up with a clear error after the retries run out on HTML", async () => {
+    const fetchSpy = mockFetch(false, html, 403);
+    await expect(fetchGraphQL("query { foo }", {}, { retryDelayMs: 0 })).rejects.toThrow(
+      /non-JSON response \(status 403\) after 3 attempts: <!DOCTYPE html>/
+    );
+    expect(fetchSpy).toHaveBeenCalledTimes(3);
   });
 });
