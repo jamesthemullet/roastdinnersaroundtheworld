@@ -37,16 +37,5 @@ search terms the site can already answer.
 - [ ] Static page template reusing the existing `countries.astro` layout, internal-linking into
   individual roast posts.
 
-## Next (this quarter — moderate new build)
-
-### 4. To-do list reminders — *Retention*
-A nudge when a to-do-list item has sat unvisited for a while, or when a new roast is added in a
-country already on the list.
-
-- [ ] **Infra (Mise en Place):** pick and wire an email or web push provider — no such package
-  currently in `package.json`.
-- [ ] Query: to-do list items matching newly-added roasts — pure function + tests.
-- [ ] Notification send + a small preference toggle.
-
 ---
 *Roast Dinners Around the World — product roadmap, 2 September 2026*
