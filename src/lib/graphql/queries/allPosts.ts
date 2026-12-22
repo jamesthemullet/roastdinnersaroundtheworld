@@ -1,6 +1,6 @@
 const ALL_POSTS_QUERY = `
   query AllPosts {
-    posts {
+    posts(first: 100) {
       nodes {
         slug
         title

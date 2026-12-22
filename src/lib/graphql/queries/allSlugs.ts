@@ -1,6 +1,6 @@
 const ALL_SLUGS_QUERY = `
   query AllSlugs {
-    posts {
+    posts(first: 100) {
       nodes {
         slug
       }
