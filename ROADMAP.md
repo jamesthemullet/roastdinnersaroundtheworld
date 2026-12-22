@@ -28,14 +28,5 @@ Review/LocalBusiness structured data on every roast post so search engines show 
 
 - [x] **One PR.** A single JSON-LD block added to the post template from fields that already exist.
 
-### 3. Country guide pages — *Acquisition, SEO*
-Static "Best Roast Dinners in [Country]" pages generated from League of Roasts data, targeting
-search terms the site can already answer.
-
-- [ ] Query: top-N roasts per country by rating — pure function + tests, reusing the League of
-  Roasts data layer.
-- [ ] Static page template reusing the existing `countries.astro` layout, internal-linking into
-  individual roast posts.
-
 ---
 *Roast Dinners Around the World — product roadmap, 2 September 2026*
