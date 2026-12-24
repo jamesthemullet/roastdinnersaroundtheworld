@@ -68,15 +68,15 @@ const reviewJsonLd = buildReviewJsonLd({
     <h2>{singlePost.title}</h2>
     <div set:html={singlePost.content} />
     <p>
-      <strong>Rating:</strong>
+      <strong>Rating:</strong>{" "}
       {singlePost.customfields.rating}
     </p>
     <p>
-      <strong>Country:</strong>
+      <strong>Country:</strong>{" "}
       {singlePost.customfields.country}
     </p>
     <p>
-      <strong>Year visited:</strong>
+      <strong>Year visited:</strong>{" "}
       {new Date(singlePost.date).getFullYear()}
     </p>
   </div>

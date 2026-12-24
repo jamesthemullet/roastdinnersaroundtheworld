@@ -1,11 +1,11 @@
 ---
 name: full-audit
-description: Run a full audit of the Roast Dinners Around The World site (Astro 6 + React 19 islands, WordPress GraphQL backend, deployed on Cloudflare Workers as a static site) covering test coverage (unit + e2e gaps), accessibility, performance, SEO, responsive/UX, security, feature alignment against the README, and code quality (typing, duplication, bad patterns, dead code). Appends new findings to a persistent AUDIT.md checklist in the repo (existing checked-off items are preserved). Use when the user asks to audit, review the health of, or find improvements for the whole site — not for reviewing a single PR/diff (use /code-review for that).
+description: Run a full audit of the Roast Dinners Around The World site (Astro 7 + React 19 islands, WordPress GraphQL backend, deployed on Cloudflare Workers as a static site) covering test coverage (unit + e2e gaps), accessibility, performance, SEO, responsive/UX, security, feature alignment against the README, and code quality (typing, duplication, bad patterns, dead code). Appends new findings to a persistent AUDIT.md checklist in the repo (existing checked-off items are preserved). Use when the user asks to audit, review the health of, or find improvements for the whole site — not for reviewing a single PR/diff (use /code-review for that).
 ---
 
 # Full site audit
 
-Produces a holistic health report for the Roast Dinners Around The World site: an **Astro 6**
+Produces a holistic health report for the Roast Dinners Around The World site: an **Astro 7**
 static/SSR site with **React 19** islands (`client:only="react"`), styled with plain per-page
 `.css` files (no Tailwind/CSS-in-JS), pulling content from a WordPress GraphQL API via
 `fetchGraphQL` in `src/lib/api.ts`, and deployed to Cloudflare Workers (see `wrangler.jsonc`, `cloudflare/worker.js` and `public/_headers`, which already sets

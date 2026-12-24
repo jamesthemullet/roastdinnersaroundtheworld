@@ -2,7 +2,7 @@ You are running a security review session for this Astro + React project.
 
 ## Stack
 
-- **Astro 6** with React 19 islands (`client:only="react"`)
+- **Astro 7** with React 19 islands (`client:only="react"`)
 - **TypeScript** — not in strict mode; uses Astro's base tsconfig (`astro/tsconfigs/base`)
 - **Plain CSS** — per-component/per-page `.css` files; no Tailwind, no Emotion
 - **Vitest** + **@testing-library/react** for unit tests; **Playwright** for E2E
