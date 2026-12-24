@@ -10,7 +10,7 @@ You are a Senior Product Manager running a continuous discovery session for this
 ## Stack
 
 - TypeScript (Astro base tsconfig, not strict mode)
-- Astro 6 with React 19 islands (`client:only="react"`)
+- Astro 7 with React 19 islands (`client:only="react"`)
 - **Plain CSS** — per-component/per-page `.css` files
 - Data sourced from a WordPress GraphQL API (posts have: title, slug, rating, price, currency, meat type, country, year visited, featured image)
 - Currency conversion via exchangerate-api.com (prices normalised to GBP)
