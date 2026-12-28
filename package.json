@@ -7,7 +7,7 @@
     "@astrojs/react": "7.1.10",
     "@astrojs/rss": "4.0.20",
     "@astrojs/sitemap": "^3.7.4",
-    "@fontsource/yellowtail": "^5.0.19",
+    "@fontsource/yellowtail": "^6.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "accented": "^1.2.0",
