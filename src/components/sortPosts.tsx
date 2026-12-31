@@ -262,7 +262,7 @@ const SortPosts = ({ posts }: { posts: Post[] }) => {
               <tr className="grid-item" key={post.slug}>
                 <td>
                   <a
-                    href={post.slug}
+                    href={`/${post.slug}/`}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${post.title} - opens in new tab`}
