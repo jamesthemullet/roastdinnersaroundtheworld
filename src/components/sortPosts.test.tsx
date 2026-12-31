@@ -5,7 +5,7 @@ import SortPosts from "./sortPosts";
 
 const posts = [
   {
-    slug: "/beef-london",
+    slug: "beef-london",
     title: "Beef London",
     customfields: {
       rating: 8,
@@ -18,7 +18,7 @@ const posts = [
     },
   },
   {
-    slug: "/lamb-paris",
+    slug: "lamb-paris",
     title: "Lamb Paris",
     customfields: {
       rating: 6,
@@ -31,7 +31,7 @@ const posts = [
     },
   },
   {
-    slug: "/beef-edinburgh",
+    slug: "beef-edinburgh",
     title: "Beef Edinburgh",
     customfields: {
       rating: 9,
@@ -70,6 +70,15 @@ describe("SortPosts filtering", () => {
     expect(links[0]).toHaveTextContent("Lamb Paris");
     expect(links[1]).toHaveTextContent("Beef London");
     expect(links[2]).toHaveTextContent("Beef Edinburgh");
+  });
+
+  it("links to root-relative review URLs with a trailing slash", () => {
+    render(<SortPosts posts={posts} />);
+    expect(getLinks().map((a) => a.getAttribute("href"))).toEqual([
+      "/lamb-paris/",
+      "/beef-london/",
+      "/beef-edinburgh/",
+    ]);
   });
 
   it("filters by meat type", async () => {
@@ -273,7 +282,7 @@ describe("SortPosts URL params", () => {
     const postsWithMissingPrice = [
       ...posts,
       {
-        slug: "/no-price-oslo",
+        slug: "no-price-oslo",
         title: "No Price Oslo",
         customfields: {
           rating: 7,
