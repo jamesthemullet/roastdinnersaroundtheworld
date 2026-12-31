@@ -16,7 +16,7 @@ const { relatedRoasts } = Astro.props;
       <ul>
         {relatedRoasts.map((post) => (
           <li>
-            <a href={`/${post.slug}`}>{post.title}</a>
+            <a href={`/${post.slug}/`}>{post.title}</a>
           </li>
         ))}
       </ul>
